@@ -3,89 +3,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>نامه برای تو ❤️</title>
+
+<title>برای تو ❤️</title>
 
 <style>
-body {
-    margin: 0;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
-    font-family: Tahoma, sans-serif;
-    overflow: hidden;
+*{
+box-sizing:border-box;
 }
 
-.envelope {
-    width: 300px;
-    height: 200px;
-    background: #e63946;
-    position: relative;
-    cursor: pointer;
-    border-radius: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 10px 30px #777;
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:tahoma;
+background:linear-gradient(-45deg,#ff758c,#ff7eb3,#fad0c4,#ffd1ff);
+background-size:400% 400%;
+animation:bg 10s infinite alternate;
 }
 
-.envelope:before {
-    content: "";
-    position: absolute;
-    top: 0;
-    border-left: 150px solid transparent;
-    border-right: 150px solid transparent;
-    border-top: 100px solid #ff758f;
+@keyframes bg{
+from{background-position:0%}
+to{background-position:100%}
 }
 
-.text {
-    display: none;
-    background: white;
-    padding: 25px;
-    width: 80%;
-    max-width: 400px;
-    border-radius: 15px;
-    text-align: center;
-    line-height: 2;
-    box-shadow: 0 10px 30px #777;
-    font-size: 18px;
+
+.container{
+text-align:center;
 }
 
-.open .envelope {
-    display: none;
+
+.envelope{
+width:320px;
+height:220px;
+background:#e63946;
+position:relative;
+border-radius:15px;
+cursor:pointer;
+box-shadow:0 20px 50px #555;
+animation:float 3s infinite;
 }
 
-.open .text {
-    display: block;
+@keyframes float{
+50%{transform:translateY(-15px)}
 }
+
+
+.envelope:before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+border-left:160px solid transparent;
+border-right:160px solid transparent;
+border-top:120px solid #ff8fa3;
+transform-origin:top;
+transition:1s;
+}
+
+
+.envelope.open:before{
+transform:rotateX(180deg);
+}
+
+
+.heart{
+font-size:60px;
+position:absolute;
+top:75px;
+left:130px;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+50%{transform:scale(1.2)}
+}
+
+
+.letter{
+display:none;
+background:white;
+width:340px;
+padding:30px;
+border-radius:20px;
+box-shadow:0 20px 50px #555;
+animation:show 1.5s;
+line-height:2;
+font-size:18px;
+}
+
+
+@keyframes show{
+from{
+opacity:0;
+transform:translateY(100px) scale(.5);
+}
+to{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+}
+
+
+.open .envelope{
+display:none;
+}
+
+.open .letter{
+display:block;
+}
+
+
+.love{
+position:absolute;
+bottom:-50px;
+font-size:25px;
+animation:rise 6s infinite;
+}
+
+@keyframes rise{
+from{
+transform:translateY(0);
+opacity:1;
+}
+to{
+transform:translateY(-110vh);
+opacity:0;
+}
+}
+
 </style>
 </head>
 
+
 <body>
 
-<div id="page">
-    <div class="envelope" onclick="openLetter()">
-        💌
-    </div>
 
-    <div class="text">
-        <h2>سلام عشقم ❤️</h2>
-        <p>
-        می‌دونم شاید از دستم ناراحتی و حق داری.<br>
-        فقط می‌خوام بدونی که بودنت برای من خیلی ارزشمنده.<br>
-        اگر ناراحتت کردم، از ته دل معذرت می‌خوام.<br>
-        دلم می‌خواد دوباره با هم بخندیم و لحظه‌های قشنگ بسازیم.<br><br>
-        دوستت دارم، همیشه ❤️🌹
-        </p>
-    </div>
+<div class="container" id="box">
+
+<div class="envelope" onclick="openLetter()">
+<div class="heart">❤️</div>
 </div>
 
+
+<div class="letter">
+
+<h2>سلام عشقم ❤️</h2>
+
+<p>
+می‌دونم شاید از دستم ناراحتی...
+<br>
+ولی می‌خوام بدونی که بودنت برای من خیلی باارزشه.
+<br>
+اگر ناراحتت کردم، از ته دل معذرت می‌خوام.
+<br>
+دلم می‌خواد دوباره با هم بخندیم و لحظه‌های قشنگ بسازیم.
+<br><br>
+دوستت دارم همیشه 🌹
+</p>
+
+</div>
+
+</div>
+
+
 <script>
+
 function openLetter(){
-    document.getElementById("page").classList.add("open");
+document.getElementById("box").classList.add("open");
+createHearts();
 }
+
+
+function createHearts(){
+
+for(let i=0;i<30;i++){
+
+let h=document.createElement("div");
+h.className="love";
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+h.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(h);
+
+}
+
+}
+
 </script>
+
 
 </body>
 </html>
