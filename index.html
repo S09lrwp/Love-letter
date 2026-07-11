@@ -1,1 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نامه برای تو ❤️</title>
 
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family: Tahoma, sans-serif;
+    overflow: hidden;
+}
+
+.envelope {
+    width: 300px;
+    height: 200px;
+    background: #e63946;
+    position: relative;
+    cursor: pointer;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px #777;
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 100px solid #ff758f;
+}
+
+.text {
+    display: none;
+    background: white;
+    padding: 25px;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 15px;
+    text-align: center;
+    line-height: 2;
+    box-shadow: 0 10px 30px #777;
+    font-size: 18px;
+}
+
+.open .envelope {
+    display: none;
+}
+
+.open .text {
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<div id="page">
+    <div class="envelope" onclick="openLetter()">
+        💌
+    </div>
+
+    <div class="text">
+        <h2>سلام عشقم ❤️</h2>
+        <p>
+        می‌دونم شاید از دستم ناراحتی و حق داری.<br>
+        فقط می‌خوام بدونی که بودنت برای من خیلی ارزشمنده.<br>
+        اگر ناراحتت کردم، از ته دل معذرت می‌خوام.<br>
+        دلم می‌خواد دوباره با هم بخندیم و لحظه‌های قشنگ بسازیم.<br><br>
+        دوستت دارم، همیشه ❤️🌹
+        </p>
+    </div>
+</div>
+
+<script>
+function openLetter(){
+    document.getElementById("page").classList.add("open");
+}
+</script>
+
+</body>
+</html>
